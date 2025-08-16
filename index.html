@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Yogesh Kale — Portfolio</title>
+  <meta name="description" content="Portfolio of Yogesh Kale — Full Stack Java Developer. Projects, skills, experience, and contact details." />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0b1020;
+      --card: #121831;
+      --muted: #7d8db3;
+      --text: #e6ecff;
+      --brand: #6aa5ff;
+      --brand-2: #8fd1ff;
+      --accent: #a4ffea;
+      --ring: rgba(106,165,255,.45);
+      --ok: #32d583;
+      --warn: #f7b733;
+      --danger: #ff6b6b;
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius-lg: 24px;
+      --radius-sm: 12px;
+      --gap: 18px;
+      --maxw: 1100px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:linear-gradient(180deg,var(--bg),#0e1531 50%, #0b1020);color:var(--text)}
+    a{color:var(--brand);text-decoration:none}
+    a:hover{text-decoration:underline}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px 18px}
+
+    /* Header */
+    header{position:sticky;top:0;z-index:10;backdrop-filter:saturate(140%) blur(10px);background:linear-gradient(180deg,rgba(11,16,32,.9),rgba(11,16,32,.6));border-bottom:1px solid rgba(255,255,255,.06)}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand img{width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.1)}
+    .brand h1{font-size:18px;margin:0;font-weight:700}
+    .brand small{display:block;color:var(--muted);font-weight:500}
+    .nav a.btn{display:inline-flex;align-items:center;gap:10px;padding:10px 14px;border-radius:12px;background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#001028;font-weight:700;box-shadow:var(--shadow)}
+    .navlist{display:flex;gap:14px;flex-wrap:wrap}
+    .navlist a{padding:10px 12px;border-radius:12px;color:var(--text);border:1px solid rgba(255,255,255,.08)}
+    .navlist a:hover{background:rgba(255,255,255,.06)}
+
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:center;padding:40px 0}
+    .card{background:linear-gradient(180deg,rgba(18,24,49,.9),rgba(18,24,49,.6));border:1px solid rgba(255,255,255,.08);box-shadow:var(--shadow);border-radius:var(--radius);padding:24px}
+    .hero h2{font-size:36px;margin:0 0 12px}
+    .hero p{color:var(--muted);line-height:1.6}
+    .badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+    .badge{padding:8px 12px;border-radius:999px;background:rgba(106,165,255,.12);border:1px solid rgba(106,165,255,.35);color:#d5e4ff;font-weight:600}
+    .actions{display:flex;gap:12px;margin-top:18px}
+    .btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
+    .btn.primary{background:linear-gradient(180deg,var(--brand),var(--brand-2));color:#021028;border:none}
+    .btn.secondary{background:rgba(255,255,255,.04);color:var(--text)}
+
+    .avatar-xl{aspect-ratio:1/1;width:100%;max-width:360px;justify-self:end;border-radius:var(--radius-lg);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+    .avatar-xl img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(110%)}
+
+    /* Grid sections */
+    section{padding:24px 0}
+    section h3{margin:0 0 12px;font-size:24px}
+    .grid{display:grid;gap:18px}
+    .grid.cols-2{grid-template-columns:repeat(2,1fr)}
+    .grid.cols-3{grid-template-columns:repeat(3,1fr)}
+
+    /* Digital presence */
+    .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+    .linkcard{display:flex;align-items:center;gap:14px;padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .linkcard svg{width:28px;height:28px}
+
+    /* Experience */
+    .timeline{position:relative;margin-left:8px}
+    .timeline::before{content:"";position:absolute;left:10px;top:0;bottom:0;width:2px;background:linear-gradient(var(--brand),transparent)}
+    .titem{position:relative;margin-left:24px;padding:12px 16px 12px 20px;border-left:2px dashed rgba(255,255,255,.08)}
+    .titem::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;background:var(--brand);border-radius:50%;box-shadow:0 0 0 6px rgba(106,165,255,.15)}
+    .titem h4{margin:0 0 6px}
+    .titem small{color:var(--muted)}
+
+    /* Skills */
+    .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+    .skill{padding:16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+    .pill{display:inline-block;margin:6px 6px 0 0;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
+
+    /* Projects */
+    .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+    .project{border-radius:18px;overflow:hidden;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column}
+    .project img{width:100%;height:160px;object-fit:cover}
+    .project .pc{padding:14px}
+    .pc h4{margin:0 0 6px}
+    .pc p{margin:0;color:var(--muted)}
+    .pc .meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+    .meta .tag{font-size:12px;padding:6px 10px;border:1px solid rgba(255,255,255,.12);border-radius:999px}
+    .pc .row{display:flex;gap:10px;margin-top:12px}
+
+    /* Project detail (router target) */
+    .detail{display:none}
+    .detail.active{display:block}
+    .detail .header{display:flex;flex-wrap:wrap;gap:18px;align-items:center}
+    .detail .header img{width:120px;height:120px;object-fit:cover;border-radius:14px;border:1px solid rgba(255,255,255,.1)}
+    .shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:10px}
+    .shots img{width:100%;border-radius:12px;border:1px solid rgba(255,255,255,.08)}
+    .code{background:#0a0f1d;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:14px;overflow:auto}
+    pre{margin:0;white-space:pre-wrap;word-wrap:break-word}
+
+    /* Footer */
+    footer{padding:40px 0;color:var(--muted)}
+
+    /* Responsive */
+    @media (max-width: 860px){
+      .hero{grid-template-columns:1fr;}
+      .avatar-xl{justify-self:stretch}
+      .grid.cols-2{grid-template-columns:1fr}
+      .grid.cols-3{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <img src="photo\000.png" alt="Yogesh Kale portrait placeholder"/>
+        <div>
+          <h1>Yogesh Kale <small>Full Stack Java Developer</small></h1>
+        </div>
+      </div>
+      <nav class="navlist">
+        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a class="btn" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <div class="container hero">
+    <div class="card">
+      <h2>Hello! I’m Yogesh — I build reliable, user‑friendly web apps.</h2>
+      <p>
+        Full‑stack developer with strong Core Java, JSP/Servlets, SQL, and modern frontend skills (HTML/CSS/JS, React). I enjoy turning complex problems into clean, maintainable code and collaborating in Agile teams to ship value fast.
+      </p>
+      <div class="badges">
+        <span class="badge">Java</span>
+        <span class="badge">Spring Boot (learning)</span>
+        <span class="badge">JSP / Servlets</span>
+        <span class="badge">MySQL</span>
+        <span class="badge">React</span>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="#projects">View Projects</a>
+        <a class="btn secondary" href="#contact">Get in Touch</a>
+      </div>
+    </div>
+    <div class="avatar-xl">
+      <img src="photo\000.png" alt="Workspace aesthetic" />
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- Name & Picture are already in header/hero -->
+
+    <!-- Digital Presence -->
+    <section id="digital">
+      <h3>Digital Presence</h3>
+      <div class="links">
+        <a class="linkcard" href="https://www.linkedin.com/in/yogesh-kale-790032203/" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.83v1.97h.05c.53-1.01 1.83-2.07 3.77-2.07 4.03 0 4.77 2.65 4.77 6.1V23h-4v-6.37c0-1.52-.03-3.48-2.12-3.48-2.12 0-2.45 1.66-2.45 3.37V23h-4V8.5z"/></svg>
+          <div>
+            <strong>LinkedIn</strong>
+            <div class="muted">yogesh-kale</div>
+          </div>
+        </a>
+        <a class="linkcard" href="https://github.com/Yrkale" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.73.5.77 5.46.77 11.73c0 4.92 3.19 9.09 7.62 10.57.56.11.77-.24.77-.54 0-.27-.01-1.16-.02-2.1-3.1.67-3.76-1.32-3.76-1.32-.51-1.29-1.23-1.64-1.23-1.64-1.01-.69.08-.68.08-.68 1.11.08 1.7 1.14 1.7 1.14 1 .1.68-.77.68-1.19-2.27-.26-4.65-1.13-4.65-5 0-1.1.39-2 .1-2.71 0 0 .86-.28 2.8 1.1a9.72 9.72 0 0 1 5.1 0c1.94-1.38 2.8-1.1 2.8-1.1.29.71.1 1.61.1 2.71 0 3.88-2.39 4.73-4.66 4.99.35.3.72.9.72 1.82 0 1.31-.01 2.37-.01 2.69 0 .3.2.66.78.55a11.23 11.23 0 0 0 7.6-10.56C23.23 5.46 18.27.5 12 .5Z"/></svg>
+          <div>
+            <strong>GitHub</strong>
+            <div class="muted">github.com/yogesh-kale</div>
+          </div>
+        </a>
+        <a class="linkcard" href="mailto:ykale0660@gmail.com">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 13 0 6V4l12 7L24 4v2l-12 7Z"/><path d="M0 6v14h24V6l-12 7L0 6Z" opacity=".6"/></svg>
+          <div>
+            <strong>Email</strong>
+            <div class="muted">ykale0660@gmail.com</div>
+          </div>
+        </a>
+        <a class="linkcard" href="https://drive.google.com/file/d/10otbLl3NbNxNDbCQ8sKsJpSSOPxvp5O0/view?usp=sharing" target="_blank" rel="noreferrer">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C7.03 3 3 7.03 3 12a9 9 0 1 0 18 0c0-4.97-4.03-9-9-9Zm0 2a7 7 0 1 1 0 14A7 7 0 0 1 12 5Zm1 2h-2v5l4.3 2.6 1-1.6-3.3-2V7Z"/></svg>
+          <div>
+            <strong>Download Resume (PDF)</strong>
+            <div class="muted">Yohesh-Kale</div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Me -->
+    <section id="about">
+      <h3>About Me</h3>
+      <div class="card">
+        <p>
+          I’m a fresher Full Stack Java Developer who enjoys building practical web apps end‑to‑end. I have hands‑on experience with Java, JSP/Servlets, SQL, and frontend development. I’m currently exploring Spring Boot to scale my backend skills. I value clean code, clear communication, and learning fast.
+        </p>
+        <ul>
+          <li><strong>Location:</strong> Pune, India</li>
+          <li><strong>Open to:</strong> Full‑time roles · Internships · Freelance</li>
+          <li><strong>Interests:</strong> Problem solving, UI polish, performance</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience">
+      <h3>Experience</h3>
+      <div class="card timeline">
+         <div class="titem">
+          <h4>Generation Program — Full Stack Foundations</h4>
+          <small>2025 · Agile, Git/GitHub, SDLC</small>
+          <p>Completed industry‑aligned training with collaborative sprints, code reviews, and demos.</p>
+        </div>
+        <div class="titem">
+          <h4>Task Management System — Java/JSP Mini Project</h4>
+          <small>2025 · Java 21, JSP/Servlets, MySQL</small>
+          <p>Built auth, role‑based access (Owner/Manager/Employee), and task workflows with CRUD and relational schema.</p>
+        </div>
+        <div class="titem">
+          <h4>LMS (Learning Management System) — MERN</h4>
+          <small>2024 · MongoDB, Express, React, Node</small>
+          <p>Implemented course listing, enrollments, and instructor dashboard. Focused on clean UI and component reuse.</p>
+        </div>
+       
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <h3>Skills</h3>
+      <div class="skills">
+        <div class="skill">
+          <h4>Backend</h4>
+          <span class="pill">Java (Core, OOP)</span>
+          <span class="pill">JSP / Servlets</span>
+          <span class="pill">Spring Boot (learning)</span>
+          <span class="pill">Hibernate (ORM)</span>
+          <span class="pill">REST APIs</span>
+          <span class="pill">Authentication</span>
+        </div>
+        <div class="skill">
+          <h4>Frontend</h4>
+          <span class="pill">HTML5</span>
+          <span class="pill">CSS3</span>
+          <span class="pill">JavaScript (DOM)</span>
+          <span class="pill">React</span>
+          <span class="pill">Responsive UI</span>
+          <span class="pill">Accessibility</span>
+        </div>
+        <div class="skill">
+          <h4>Database & Tools</h4>
+          <span class="pill">MySQL</span>
+          <span class="pill">MongoDB (basics)</span>
+          <span class="pill">Git & GitHub</span>
+          <span class="pill">Agile / Scrum</span>
+          <span class="pill">Postman</span>
+        </div>
+        <div class="skill">
+          <h4>Soft Skills</h4>
+          <span class="pill">Problem Solving</span>
+          <span class="pill">Communication</span>
+          <span class="pill">Time Management</span>
+          <span class="pill">Collaboration</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects overview -->
+    <section id="projects">
+      <h3>Projects</h3>
+      <div class="projects">
+        <!-- Project 1 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Task Management System screenshot placeholder" />
+          <div class="pc">
+            <h4>Task Management System (Java/JSP)</h4>
+            <p>Role‑based app to create projects, divide tasks, and track progress across teams.</p>
+            <div class="meta">
+              <span class="tag">Java 17</span>
+              <span class="tag">JSP/Servlets</span>
+              <span class="tag">MySQL</span>
+            </div>
+            <div class="row">
+              <a class="btn secondary" href="#project-tms">View Details</a>
+              <a class="btn" href="https://github.com/Yrkale/Task-Management-System" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+        <!-- Project 2 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Task Management System screenshot placeholder" />
+          <div class="pc">
+            <h4>SkillSurge (MERN)</h4>
+            <p>Course platform with enrollments, dashboards, and protected routes.</p>
+            <div class="meta">
+              <span class="tag">MongoDB</span>
+              <span class="tag">Express</span>
+              <span class="tag">React</span>
+              <span class="tag">Node</span>
+            </div>
+            <div class="row">
+              <a class="btn secondary" href="#project-lms">View Details</a>
+              <a class="btn" href="https://github.com/Yrkale/SkillSurge" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+         <!-- Project 3 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Task Management System screenshot placeholder" />
+          <div class="pc">
+            <h4>Two Player Game</h4>
+            <p>Two players roll dice, and the player with the higher dice number wins the round</p>
+            <div class="meta">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JAVASCRIPT</span>
+            </div>
+            <div class="row">
+              <a class="btn secondary" href="#project-tms">View Details</a>
+              <a class="btn" href="https://github.com/Yrkale/Two_Player_Game" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+         <!-- Project 4 -->
+          <article class="project">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Task Management System screenshot placeholder" />
+          <div class="pc">
+            <h4>Modal</h4>
+            <p>This project demonstrates how to create and style a modal pop-up window. It highlights skills in event handling, overlay effects, and dynamic UI interactions.</p>
+            <div class="meta">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JAVASCRIPT</span>
+            </div>
+            <div class="row">
+              <a class="btn secondary" href="#project-tms">View Details</a>
+              <a class="btn" href="https://github.com/Yrkale/Modal" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+         <!-- Project 4 -->
+        <article class="project">
+          <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1200&auto=format&fit=crop" alt="Task Management System screenshot placeholder" />
+          <div class="pc">
+            <h4>Guess The Number</h4>
+            <p>Role‑based app to create projects, divide tasks, and track progress across teams.</p>
+            <div class="meta">
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JAVASCRIPT</span>
+            </div>
+            <div class="row">
+              <a class="btn secondary" href="#project-tms">View Details</a>
+              <a class="btn" href="https://github.com/Yrkale/Guess_The_Number" target="_blank" rel="noreferrer">Source Code</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Project Detail Pages (in‑page routed) -->
+    <section id="project-tms" class="detail card" aria-labelledby="tms-title">
+      <div class="header">
+        <img src="https://images.unsplash.com/photo-1508830524289-0adcbe822b40?q=80&w=1200&auto=format&fit=crop" alt="Task app cover"/>
+        <div>
+          <h3 id="tms-title">Task Management System — Java/JSP</h3>
+          <p class="muted">Create projects, split work into tasks, assign roles (Owner/Manager/Employee), and track status.</p>
+          <p><strong>Stack:</strong> Java 21, JSP/Servlets 5.0, MySQL, JDBC, JSTL 3.1</p>
+          <div class="badges">
+            <span class="badge">Auth</span>
+            <span class="badge">RBAC</span>
+            <span class="badge">CRUD</span>
+            <span class="badge">Server‑side rendering</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">Repository</a>
+            <a class="btn secondary" href="#projects">Back to Projects</a>
+          </div>
+        </div>
+      </div>
+      <h4>Problem & Solution</h4>
+      <p>Small teams often struggle to break down projects into actionable tasks with clear ownership. This app introduces roles with scoped permissions and a simple workflow to keep work moving.</p>
+      <div class="grid cols-2">
+        <div>
+          <h4>Key Features</h4>
+          <ul>
+            <li>Role‑based dashboards: Owner, Manager, Employee</li>
+            <li>Create projects, divide into multiple tasks in one submission</li>
+            <li>Assign employees to tasks post‑creation</li>
+            <li>Status tracking: ongoing / complete, with remarks</li>
+            <li>Timestamps: created_at, updated_at</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Data Model (excerpt)</h4>
+          <div class="code"><pre><code>users(id, name, email, password, role)
+projects(id, name, owner_id, created_at)
+tasks(id, task_name, description, employee_id, status DEFAULT 'ongoing',
+      project_id, created_at, updated_at)</code></pre></div>
+        </div>
+      </div>
+      <h4>Code Sample</h4>
+      <div class="code"><pre><code>// CreateTaskServlet.java (excerpt)
+protected void doPost(HttpServletRequest req, HttpServletResponse resp) throws IOException {
+  String projectId = req.getParameter("projectId");
+  String[] names = req.getParameterValues("task_name");
+  String[] descs = req.getParameterValues("description");
+  TaskDAO dao = new TaskDAO();
+  for (int i = 0; i < names.length; i++) {
+    Task t = new Task(names[i], descs[i], Long.parseLong(projectId));
+    dao.create(t);
+  }
+  resp.sendRedirect("view_tasks.jsp?projectId=" + projectId);
+}
+</code></pre></div>
+      <h4>Screenshots</h4>
+      <div class="shots">
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?q=80&w=1200&auto=format&fit=crop" alt="Dashboard"/>
+        <img src="https://images.unsplash.com/photo-1556157382-97eda2d62296?q=80&w=1200&auto=format&fit=crop" alt="Create tasks"/>
+        <img src="https://images.unsplash.com/photo-1515879218367-8466d910aaa4?q=80&w=1200&auto=format&fit=crop" alt="Tables"/>
+      </div>
+      <h4>Credits & Contributors</h4>
+      <ul>
+        <li>Solo project · Mentorship from peers (UI feedback)</li>
+        <li>Libraries: JSTL, JDBC</li>
+      </ul>
+      <p><small>Security note: HTTPS recommended; parameterized queries used in DAO to prevent SQL injection.</small></p>
+    </section>
+
+    <section id="project-lms" class="detail card" aria-labelledby="lms-title">
+      <div class="header">
+        <img src="https://images.unsplash.com/photo-1529101091764-c3526daf38fe?q=80&w=1200&auto=format&fit=crop" alt="LMS cover"/>
+        <div>
+          <h3 id="lms-title">Learning Management System — MERN</h3>
+          <p class="muted">Course discovery, enrollments, protected routes, and instructor tooling with React components.</p>
+          <p><strong>Stack:</strong> MongoDB, Express, React, Node, JWT Auth</p>
+          <div class="badges">
+            <span class="badge">React Router</span>
+            <span class="badge">JWT</span>
+            <span class="badge">REST</span>
+          </div>
+          <div class="actions">
+            <a class="btn" href="https://github.com/" target="_blank" rel="noreferrer">Repository</a>
+            <a class="btn secondary" href="#projects">Back to Projects</a>
+          </div>
+        </div>
+      </div>
+      <h4>Highlights</h4>
+      <ul>
+        <li>Reusable UI components for course cards and list views</li>
+        <li>Secure routes with role checks</li>
+        <li>Simple instructor dashboard to manage courses</li>
+      </ul>
+      <h4>Code Sample</h4>
+      <div class="code"><pre><code>// React: ProtectedRoute.jsx (excerpt)
+export default function ProtectedRoute({children, role}) {
+  const user = useAuth();
+  if (!user) return &lt;Navigate to="/login" replace /&gt;;
+  if (role && user.role !== role) return &lt;Navigate to="/" replace /&gt;;
+  return children;
+}
+</code></pre></div>
+      <h4>Screenshots</h4>
+      <div class="shots">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200&auto=format&fit=crop" alt="Courses"/>
+        <img src="https://images.unsplash.com/photo-1498050108023-4e3f57a7ba6f?q=80&w=1200&auto=format&fit=crop" alt="Dashboard"/>
+      </div>
+      <h4>Credits & Contributors</h4>
+      <ul>
+        <li>Solo project</li>
+        <li>Open‑source icons</li>
+      </ul>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h3>Contact</h3>
+      <div class="card">
+        <p><strong>Let’s connect!</strong> Email me or ping me on LinkedIn. I’m happy to share more details and code samples.</p>
+        <form id="contactForm" onsubmit="return handleSubmit(event)">
+          <div class="grid cols-2">
+            <label>
+              <div>Name</div>
+              <input required name="name" class="input" placeholder="Your name" />
+            </label>
+            <label>
+              <div>Email</div>
+              <input required type="email" name="email" class="input" placeholder="you@example.com" />
+            </label>
+          </div>
+          <label>
+            <div>Message</div>
+            <textarea required name="message" class="input" rows="5" placeholder="Hello Yogesh, I’d like to talk about…"></textarea>
+          </label>
+          <div class="actions">
+            <button class="btn primary" type="submit">Send Message</button>
+            <span id="formStatus" aria-live="polite" style="color:var(--muted)"></span>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <small>© <span id="year"></span> Yogesh Kale. Built with HTML, CSS & JavaScript. Last updated: <span id="updated">Aug 2025</span>.</small>
+  </footer>
+
+  <style>
+    /* small form/input styles kept at bottom for cascade clarity */
+    label{display:block}
+    .input{width:100%;margin-top:6px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:12px;color:var(--text)}
+    .input:focus{outline:none;box-shadow:0 0 0 4px var(--ring)}
+    .muted{color:var(--muted)}
+  </style>
+
+  <script>
+    // Simple hash router for in‑page project details
+    function route(){
+      const hash = location.hash;
+      document.querySelectorAll('.detail').forEach(d => d.classList.remove('active'));
+      if(hash.startsWith('#project-')){
+        const el = document.querySelector(hash);
+        if(el){ el.classList.add('active'); el.scrollIntoView({behavior:'smooth', block:'start'}); }
+      }
+    }
+    window.addEventListener('hashchange', route);
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('year').textContent = new Date().getFullYear();
+      route();
+    });
+
+    // Fake contact form handler (no backend) — shows accessibility-friendly status
+    function handleSubmit(e){
+      e.preventDefault();
+      const form = e.target;
+      const data = Object.fromEntries(new FormData(form).entries());
+      const ok = data.name && data.email && data.message;
+      const status = document.getElementById('formStatus');
+      if(ok){
+        status.textContent = 'Thanks! Your message has been queued (demo).';
+        form.reset();
+      }else{
+        status.textContent = 'Please fill in all fields.';
+      }
+      return false;
+    }
+  </script>
+</body>
+</html>
